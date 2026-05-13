@@ -1,0 +1,2 @@
+# Ignore local configuration containing credentials
+config.php

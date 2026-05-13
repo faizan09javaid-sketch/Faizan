@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Muhammad Faizan — Web Developer & Meta Ads Expert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050508;
+  --bg2:#080810;
+  --surface:#0c0c14;
+  --card:#10101a;
+  --border:rgba(255,255,255,0.06);
+  --border-bright:rgba(255,255,255,0.12);
+  --a1:#7c3aed;
+  --a2:#06b6d4;
+  --a3:#10b981;
+  --a-glow:rgba(124,58,237,0.4);
+  --gold:#f59e0b;
+  --white:#f8f8ff;
+  --muted:#94949e;
+  --muted2:#5a5a6a;
+  --font-display:'Syne',sans-serif;
+  --font-body:'Space Grotesk',sans-serif;
+  --font-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+
+/* ===== CUSTOM CURSOR ===== */
+#cur{position:fixed;width:8px;height:8px;background:var(--a2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .2s;mix-blend-mode:screen}
+#cur-trail{position:fixed;width:32px;height:32px;border:1.5px solid rgba(124,58,237,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .3s,height .3s,border-color .3s}
+body:has(a:hover) #cur,body:has(button:hover) #cur{width:16px;height:16px;background:var(--a1)}
+body:has(a:hover) #cur-trail,body:has(button:hover) #cur-trail{width:50px;height:50px;border-color:rgba(124,58,237,.8)}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+#loader.out{animation:loaderOut .8s .2s ease forwards}
+@keyframes loaderOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-logo{font-family:var(--font-display);font-size:3rem;font-weight:800;letter-spacing:.05em;overflow:hidden}
+.loader-logo span{display:inline-block;animation:charDrop .6s cubic-bezier(.22,1,.36,1) both}
+.loader-logo .c1{animation-delay:.1s;color:var(--white)}
+.loader-logo .c2{animation-delay:.18s;color:var(--white)}
+.loader-logo .c3{animation-delay:.26s;color:var(--a2)}
+.loader-logo .c4{animation-delay:.32s;color:var(--a2)}
+.loader-logo .c5{animation-delay:.38s;color:var(--a1)}
+.loader-logo .c6{animation-delay:.44s;color:var(--a1)}
+@keyframes charDrop{from{opacity:0;transform:translateY(-40px) rotateX(90deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.loader-bar{width:280px;height:2px;background:var(--border-bright);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));animation:fill 1.8s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.loader-status{font-family:var(--font-mono);font-size:11px;color:var(--muted2);letter-spacing:.12em}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,8,.8); backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:700;letter-spacing:.08em;color:var(--white)}
+.nav-logo em{color:var(--a2);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:50%;right:50%;height:1px;background:var(--a2);transition:left .3s,right .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{left:0;right:0}
+.nav-hire{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:.5rem 1.4rem;border-radius:100px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:opacity .2s,transform .2s}
+.nav-hire:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ===== SECTIONS SHARED ===== */
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--a2);margin-bottom:1.2rem}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--a2)}
+.big-title{font-family:var(--font-display);font-size:clamp(2.8rem,5.5vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.01em}
+.big-title .hl{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.big-title .hl2{background:linear-gradient(135deg,var(--a2),var(--a3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* REVEAL ANIMATIONS */
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+[data-reveal].show{opacity:1;transform:none}
+[data-reveal][data-d="1"]{transition-delay:.1s}
+[data-reveal][data-d="2"]{transition-delay:.2s}
+[data-reveal][data-d="3"]{transition-delay:.3s}
+[data-reveal][data-d="4"]{transition-delay:.4s}
+[data-reveal][data-d="5"]{transition-delay:.5s}
+[data-reveal][data-d="6"]{transition-delay:.6s}
+[data-slide-left]{opacity:0;transform:translateX(-50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+[data-slide-left].show{opacity:1;transform:none}
+[data-slide-right]{opacity:0;transform:translateX(50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+[data-slide-right].show{opacity:1;transform:none}
+[data-scale]{opacity:0;transform:scale(.92);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+[data-scale].show{opacity:1;transform:none}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:grid;place-items:center;padding:8rem 5rem 4rem;position:relative;overflow:hidden}
+.hero-bg-mesh{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 20% 30%,rgba(124,58,237,.12) 0%,transparent 60%),
+  radial-gradient(ellipse 60% 80% at 80% 70%,rgba(6,182,212,.08) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 40% at 50% 50%,rgba(16,185,129,.04) 0%,transparent 70%);
+  z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;z-index:0  ; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.hero-inner{position:relative;z-index:1;text-align:center;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(6,182,212,.25);background:rgba(6,182,212,.06);padding:.45rem 1.2rem;border-radius:100px;font-family:var(--font-mono);font-size:12px;color:var(--a2);margin-bottom:2.5rem;animation:heroIn .8s .3s cubic-bezier(.22,1,.36,1) both}
+.hero-dot{width:7px;height:7px;background:var(--a3);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+.hero-h1{font-family:var(--font-display);font-size:clamp(3rem,8vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.02em;animation:heroIn .9s .45s cubic-bezier(.22,1,.36,1) both}
+.hero-h1 .line2{display:block;background:linear-gradient(135deg,var(--a1) 0%,var(--a2) 50%,var(--a3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.25rem);color:var(--muted);margin:1.8rem auto;max-width:580px;line-height:1.75;animation:heroIn .9s .6s cubic-bezier(.22,1,.36,1) both}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;margin-top:2.5rem;animation:heroIn .9s .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.btn-grad{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:.9rem 2.4rem;border-radius:100px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;transition:all .3s;position:relative;overflow:hidden}
+.btn-grad::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--a2),var(--a3));opacity:0;transition:opacity .3s}
+.btn-grad:hover::before{opacity:1}
+.btn-grad span{position:relative;z-index:1}
+.btn-ghost{border:1px solid var(--border-bright);color:var(--white);padding:.9rem 2.4rem;border-radius:100px;font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .3s;background:transparent}
+.btn-ghost:hover{border-color:var(--a2);color:var(--a2)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:5rem;padding-top:3rem;border-top:1px solid var(--border);animation:heroIn .9s .9s cubic-bezier(.22,1,.36,1) both}
+.h-stat-n{font-family:var(--font-display);font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1}
+.h-stat-l{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.4rem}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:heroIn 1s 1.2s cubic-bezier(.22,1,.36,1) both}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--a1),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top;opacity:1}50%{transform:scaleY(1);transform-origin:top;opacity:1}51%{transform:scaleY(1);transform-origin:bottom;opacity:1}100%{transform:scaleY(0);transform-origin:bottom;opacity:0}}
+.scroll-txt{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--muted2);text-transform:uppercase}
+
+/* ===== MARQUEE ===== */
+.marquee-strip{padding:1.2rem 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-item{padding:0 2rem;font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);white-space:nowrap;display:flex;align-items:center;gap:1.5rem}
+.marquee-item::after{content:'✦';color:var(--a1);font-size:.7rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== ABOUT ===== */
+#about{padding:8rem 5rem;background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;align-items:center;margin-top:4rem}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 30% 20%,rgba(124,58,237,.07),transparent);pointer-events:none}
+.avatar-ring{width:100px;height:100px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--a1),var(--a2)) border-box;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--white);margin-bottom:2rem;position:relative}
+.avatar-ring::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(124,58,237,.2);animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.5}}
+.about-name{font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:.3rem}
+.about-role{font-family:var(--font-mono);font-size:12px;color:var(--a2);letter-spacing:.1em;margin-bottom:1.5rem}
+.about-avail{display:inline-flex;align-items:center;gap:.5rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:var(--a3);padding:.35rem .9rem;border-radius:100px;font-size:12px;font-weight:500}
+.avail-dot{width:6px;height:6px;background:var(--a3);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+.about-divider{width:100%;height:1px;background:var(--border);margin:2rem 0}
+.about-info-row{display:flex;flex-direction:column;gap:.8rem}
+.about-info-item{display:flex;align-items:center;gap:.8rem;font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.about-info-item:hover{color:var(--a2)}
+.about-info-item .ico{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:var(--surface);flex-shrink:0}
+.about-right h2{margin-bottom:1.5rem}
+.about-right p{color:var(--muted);line-height:1.9;font-size:15px;margin-bottom:1rem}
+.chip-group{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.chip{background:var(--surface);border:1px solid var(--border);padding:.35rem .9rem;border-radius:100px;font-size:12px;font-weight:500;letter-spacing:.04em;transition:all .2s}
+.chip:hover{border-color:var(--a2);color:var(--a2)}
+.chip.gold{border-color:rgba(245,158,11,.3);color:var(--gold);background:rgba(245,158,11,.06)}
+
+/* ===== SKILLS ===== */
+#skills{padding:8rem 5rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.22,1,.36,1);cursor:none}
+.sk-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at var(--mx,50%) var(--my,50%),rgba(124,58,237,.1),transparent 60%);opacity:0;transition:opacity .4s}
+.sk-card:hover{border-color:rgba(124,58,237,.3);transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.4)}
+.sk-card:hover::after{opacity:1}
+.sk-num{font-family:var(--font-display);font-size:4.5rem;font-weight:800;position:absolute;top:.5rem;right:1.5rem;line-height:1;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.12;transition:opacity .3s}
+.sk-card:hover .sk-num{opacity:.25}
+.sk-icon{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(6,182,212,.1));border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.8rem}
+.sk-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;letter-spacing:.02em;margin-bottom:.7rem}
+.sk-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.sp{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);color:var(--a1);font-size:11px;padding:.22rem .7rem;border-radius:100px;font-weight:500;letter-spacing:.04em;transition:all .2s}
+.sk-card:hover .sp{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.4)}
+
+/* ===== STACK ===== */
+#stack{padding:8rem 5rem;background:var(--bg)}
+.stack-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:4rem}
+.stack-tile{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;transition:all .35s cubic-bezier(.22,1,.36,1);cursor:none}
+.stack-tile:hover{border-color:rgba(6,182,212,.3);background:var(--surface);transform:translateY(-5px) scale(1.03)}
+.st-icon{font-size:2.2rem;transition:transform .3s}
+.stack-tile:hover .st-icon{transform:translateY(-3px) scale(1.1)}
+.st-name{font-family:var(--font-display);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.st-level{font-family:var(--font-mono);font-size:10px;color:var(--a2);letter-spacing:.06em}
+
+/* ===== PROJECTS ===== */
+#projects{padding:8rem 5rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .4s cubic-bezier(.22,1,.36,1);cursor:none;position:relative}
+.proj-card:hover{border-color:rgba(124,58,237,.3);transform:translateY(-8px);box-shadow:0 32px 64px rgba(0,0,0,.5)}
+.proj-thumb{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pt1{background:linear-gradient(135deg,#0d0222,#1a0545,#0a1a3a)}
+.pt2{background:linear-gradient(135deg,#001a0d,#021a10,#041a1f)}
+.pt3{background:linear-gradient(135deg,#1a0822,#220518,#1a1205)}
+.pt4{background:linear-gradient(135deg,#060618,#100622,#001218)}
+.proj-thumb-emoji{font-size:4rem;position:relative;z-index:1;filter:drop-shadow(0 0 30px rgba(124,58,237,.5))}
+.proj-thumb-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,58,237,.2),transparent 70%)}
+.proj-body{padding:2rem}
+.proj-type{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--a2);margin-bottom:.7rem}
+.proj-title{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:.7rem;display:flex;align-items:center;justify-content:space-between}
+.proj-arrow{color:var(--a1);transition:transform .3s}
+.proj-card:hover .proj-arrow{transform:translateX(5px) translateY(-5px)}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1.2rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.pt-tag{background:var(--surface);border:1px solid var(--border);color:var(--muted2);font-size:11px;padding:.22rem .65rem;border-radius:100px}
+.proj-result{display:inline-flex;align-items:center;gap:.5rem;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);color:var(--a3);font-size:12px;font-weight:600;padding:.3rem .9rem;border-radius:100px}
+
+/* ===== EXPERIENCE ===== */
+#experience{padding:8rem 5rem;background:var(--bg)}
+.exp-list{margin-top:4rem;position:relative}
+.exp-list::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--a1),rgba(124,58,237,.1))}
+.exp-item{padding-left:3rem;padding-bottom:4rem;position:relative}
+.exp-item::before{content:'';position:absolute;left:-5px;top:4px;width:11px;height:11px;background:var(--a1);border-radius:50%;box-shadow:0 0 16px rgba(124,58,237,.7),0 0 32px rgba(124,58,237,.3)}
+.exp-item:last-child{padding-bottom:0}
+.exp-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);color:var(--a1);font-family:var(--font-mono);font-size:11px;padding:.3rem .9rem;border-radius:100px;margin-bottom:1rem;letter-spacing:.08em}
+.exp-role{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:.02em;margin-bottom:.4rem}
+.exp-company{color:var(--a2);font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.exp-desc{color:var(--muted);font-size:14px;line-height:1.85;max-width:640px}
+
+/* ===== SERVICES ===== */
+#services{padding:8rem 5rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:4rem}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.svc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.svc-card:hover{border-color:var(--border-bright);transform:translateY(-5px)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-n{font-family:var(--font-display);font-size:5rem;font-weight:800;position:absolute;top:1rem;right:2rem;line-height:1;opacity:.06;color:var(--white)}
+.svc-icon{font-size:2.2rem;margin-bottom:1.5rem}
+.svc-card h3{font-family:var(--font-display);font-size:1.7rem;font-weight:700;margin-bottom:.8rem;letter-spacing:.02em}
+.svc-card p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.svc-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:12px;color:var(--a2);letter-spacing:.08em;text-transform:uppercase;transition:gap .2s}
+.svc-card:hover .svc-link{gap:.9rem}
+
+/* ===== CONTACT ===== */
+#contact{padding:8rem 5rem;background:var(--bg);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(124,58,237,.06),transparent)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:start;margin-top:4rem;position:relative;z-index:1}
+.contact-left h2{margin-bottom:1.5rem}
+.contact-left p{color:var(--muted);line-height:1.85;font-size:15px;margin-bottom:2rem}
+.contact-chips{display:flex;flex-direction:column;gap:.8rem}
+.c-chip{display:flex;align-items:center;gap:1rem;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;color:var(--white);transition:all .3s;font-size:14px}
+.c-chip:hover{border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.05);transform:translateX(5px)}
+.c-ico{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:border-color .3s;background:var(--surface)}
+.c-chip:hover .c-ico{border-color:var(--a1)}
+.c-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);display:block;margin-bottom:.2rem}
+.c-val{font-weight:500}
+
+/* ===== FORM ===== */
+.contact-form-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden}
+.contact-form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+.form-title{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:.4rem}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:2rem;line-height:1.6}
+.form-alert{display:none;padding:1rem 1.25rem;border-radius:14px;margin-bottom:1.5rem;font-size:14px;line-height:1.5}
+.form-alert--success{background:rgba(16,185,129,.12);color:#10b981;border:1px solid rgba(16,185,129,.28)}
+.form-alert--error{background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.28)}
+.form-group{margin-bottom:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem}
+input,textarea,select{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--white);border-radius:10px;padding:.85rem 1rem;font-family:var(--font-body);font-size:14px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none;cursor:none}
+input:focus,textarea:focus,select:focus{border-color:rgba(124,58,237,.5);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+input::placeholder,textarea::placeholder{color:var(--muted2)}
+textarea{resize:none;height:120px}
+select option{background:var(--card);color:var(--white)}
+.form-submit{width:100%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:none;border-radius:12px;padding:1rem;font-family:var(--font-body);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.form-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--a2),var(--a3));opacity:0;transition:opacity .3s}
+.form-submit:hover::before{opacity:1}
+.form-submit span{position:relative;z-index:1}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(124,58,237,.3)}
+.wa-badge{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;font-family:var(--font-mono);font-size:11px;color:var(--muted2);letter-spacing:.06em}
+.wa-badge .wa-ico{color:#25d366;font-size:1rem}
+
+/* ===== FOOTER ===== */
+footer{padding:2.5rem 5rem;border-top:1px solid var(--border);background:var(--surface);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:700;letter-spacing:.08em}
+.footer-logo em{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.footer-copy{font-family:var(--font-mono);font-size:11px;color:var(--muted2);letter-spacing:.06em}
+.footer-top{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.5rem 1.2rem;border-radius:100px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;cursor:none;transition:all .3s}
+.footer-top:hover{border-color:var(--a2);color:var(--a2)}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <span class="c1">M</span><span class="c2">F</span><span class="c3">.</span><span class="c4">D</span><span class="c5">E</span><span class="c6">V</span>
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-status" id="ls">INITIALIZING...</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-trail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MF<em>.</em>dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-hire">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="hero-dot"></span> Available for freelance & projects</div>
+    <h1 class="hero-h1">
+      Muhammad<br>
+      <span class="line2">Faizan.</span>
+    </h1>
+    <p class="hero-sub">Full-Stack Web Developer &amp; Meta Ads Expert. I build blazing-fast web applications and run ad campaigns that convert at elite level.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-grad"><span>View My Work</span></a>
+      <a href="#contact" class="btn-ghost">Let's Talk →</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="h-stat-n">50+</span><div class="h-stat-l">Projects Done</div></div>
+      <div><span class="h-stat-n">3x</span><div class="h-stat-l">Avg ROAS</div></div>
+      <div><span class="h-stat-n">5yr</span><div class="h-stat-l">Experience</div></div>
+      <div><span class="h-stat-n">100%</span><div class="h-stat-l">Client Satisfaction</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span class="scroll-txt">Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">Meta Ads Expert</span>
+    <span class="marquee-item">Laravel & PHP</span>
+    <span class="marquee-item">HTML / CSS / JS</span>
+    <span class="marquee-item">MySQL</span>
+    <span class="marquee-item">Facebook Ads</span>
+    <span class="marquee-item">SEO</span>
+    <span class="marquee-item">UI & UX</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">Meta Ads Expert</span>
+    <span class="marquee-item">Laravel & PHP</span>
+    <span class="marquee-item">HTML / CSS / JS</span>
+    <span class="marquee-item">MySQL</span>
+    <span class="marquee-item">Facebook Ads</span>
+    <span class="marquee-item">SEO</span>
+    <span class="marquee-item">UI & UX</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow" data-reveal>Who I Am</div>
+  <div class="about-grid">
+    <div class="about-card" data-slide-left>
+      <div class="avatar-ring">MF</div>
+      <div class="about-name">Muhammad Faizan</div>
+      <div class="about-role">// web_dev & meta_ads_expert</div>
+      <div class="about-avail"><span class="avail-dot"></span> Open to Work · Karachi, PK</div>
+      <div class="about-divider"></div>
+      <div class="about-info-row">
+        <a href="tel:03262195006" class="about-info-item"><div class="ico">📞</div> 0326-2195006</a>
+        <a href="mailto:muhammad faizan09javaid@gmail.com" class="about-info-item"><div class="ico">✉️</div> muhammadFaizan09javaid@gmail.com</a>
+        <a href="https://www.linkedin.com/in/muhammadfaizan-dm/?skipRedirect=true" target="_blank" class="about-info-item"><div class="ico">💼</div> LinkedIn Profile</a>
+        <div class="about-info-item"><div class="ico">📍</div> Karachi, Pakistan</div>
+      </div>
+    </div>
+    <div class="about-right" data-slide-right>
+      <h2 class="big-title"><span class="hl">Developer</span> by skill.<br><span class="hl2">Marketer</span> by mindset.</h2>
+      <p>I'm Muhammad Faizan — a full-stack web developer and Meta Ads specialist based in Karachi, Pakistan. I don't just write code or run ads. I build digital growth machines.</p>
+      <p>With deep expertise in HTML, CSS, JavaScript, PHP, Laravel, and MySQL, I craft scalable web solutions. On the marketing side, I manage Meta ad accounts with a data-first approach — from creative strategy to audience targeting to ROAS optimization.</p>
+      <p>My unique combination of technical and marketing skills means I can build AND advertise — giving clients a massive edge over competitors who outsource both separately.</p>
+      <div class="chip-group" data-reveal data-d="2">
+        <span class="chip gold">⚡ Available Now</span>
+        <span class="chip">Freelance</span>
+        <span class="chip">Remote Friendly</span>
+        <span class="chip">Full-time</span>
+        <span class="chip">Laravel Expert</span>
+        <span class="chip">Meta Ads Pro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="eyebrow" data-reveal>Expertise</div>
+  <h2 class="big-title" data-reveal data-d="1">What I <span class="hl">Build</span> &amp; <span class="hl2">Run.</span></h2>
+  <div class="skills-grid">
+    <div class="sk-card" data-reveal data-d="1"><div class="sk-num">01</div><div class="sk-icon">⚡</div><h3>Frontend Dev</h3><p>Pixel-perfect, responsive UIs with smooth animations and modern interactions that engage users.</p><div class="sk-pills"><span class="sp">HTML5</span><span class="sp">CSS3</span><span class="sp">JavaScript</span><span class="sp">Responsive</span></div></div>
+    <div class="sk-card" data-reveal data-d="2"><div class="sk-num">02</div><div class="sk-icon">🛠️</div><h3>Backend Dev</h3><p>Robust, secure backend systems and REST APIs with Laravel and PHP — scalable and maintainable.</p><div class="sk-pills"><span class="sp">PHP</span><span class="sp">Laravel</span><span class="sp">MySQL</span><span class="sp">REST API</span></div></div>
+    <div class="sk-card" data-reveal data-d="3"><div class="sk-num">03</div><div class="sk-icon">🎯</div><h3>Meta Ads</h3><p>High-ROI Facebook & Instagram campaigns — creative testing, funnel strategy, retargeting, ROAS focused.</p><div class="sk-pills"><span class="sp">Facebook Ads</span><span class="sp">Instagram Ads</span><span class="sp">Retargeting</span><span class="sp">A/B Test</span></div></div>
+    <div class="sk-card" data-reveal data-d="1"><div class="sk-num">04</div><div class="sk-icon">🔍</div><h3>SEO</h3><p>On-page & technical SEO strategies that improve rankings and drive sustainable organic traffic.</p><div class="sk-pills"><span class="sp">On-Page SEO</span><span class="sp">Technical SEO</span><span class="sp">Keywords</span></div></div>
+    <div class="sk-card" data-reveal data-d="2"><div class="sk-num">05</div><div class="sk-icon">🚀</div><h3>Landing Pages</h3><p>Conversion-optimized landing pages built specifically for ad traffic — fast, mobile-first, CRO-tested.</p><div class="sk-pills"><span class="sp">CRO</span><span class="sp">A/B Testing</span><span class="sp">Speed Opt.</span></div></div>
+    <div class="sk-card" data-reveal data-d="3"><div class="sk-num">06</div><div class="sk-icon">📊</div><h3>Analytics</h3><p>Data-driven decisions with Meta Pixel, GA4, and performance dashboards for real-time insights.</p><div class="sk-pills"><span class="sp">Meta Pixel</span><span class="sp">GA4</span><span class="sp">Reporting</span></div></div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="eyebrow" data-reveal>Tech Stack</div>
+  <h2 class="big-title" data-reveal data-d="1">Tools &amp; <span class="hl">Technologies</span></h2>
+  <div class="stack-grid">
+    <div class="stack-tile" data-reveal data-d="1"><div class="st-icon">🌐</div><div class="st-name">HTML5</div><div class="st-level">Expert</div></div>
+    <div class="stack-tile" data-reveal data-d="2"><div class="st-icon">🎨</div><div class="st-name">CSS3</div><div class="st-level">Expert</div></div>
+    <div class="stack-tile" data-reveal data-d="3"><div class="st-icon">⚡</div><div class="st-name">JavaScript</div><div class="st-level">Advanced</div></div>
+    <div class="stack-tile" data-reveal data-d="4"><div class="st-icon">🐘</div><div class="st-name">PHP</div><div class="st-level">Advanced</div></div>
+    <div class="stack-tile" data-reveal data-d="5"><div class="st-icon">🔴</div><div class="st-name">Laravel</div><div class="st-level">Advanced</div></div>
+    <div class="stack-tile" data-reveal data-d="6"><div class="st-icon">🗄️</div><div class="st-name">MySQL</div><div class="st-level">Advanced</div></div>
+    <div class="stack-tile" data-reveal data-d="1"><div class="st-icon">📘</div><div class="st-name">Bootstrap</div><div class="st-level">Expert</div></div>
+    <div class="stack-tile" data-reveal data-d="2"><div class="st-icon">🎯</div><div class="st-name">Meta Ads</div><div class="st-level">Expert</div></div>
+    <div class="stack-tile" data-reveal data-d="3"><div class="st-icon">🔍</div><div class="st-name">SEO Tools</div><div class="st-level">Intermediate</div></div>
+    <div class="stack-tile" data-reveal data-d="4"><div class="st-icon">📊</div><div class="st-name">GA4</div><div class="st-level">Advanced</div></div>
+    <div class="stack-tile" data-reveal data-d="5"><div class="st-icon">🖌️</div><div class="st-name">Figma</div><div class="st-level">Intermediate</div></div>
+    <div class="stack-tile" data-reveal data-d="6"><div class="st-icon">🐙</div><div class="st-name">Git/GitHub</div><div class="st-level">Advanced</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="eyebrow" data-reveal>Portfolio</div>
+  <h2 class="big-title" data-reveal data-d="1">Featured <span class="hl">Projects</span></h2>
+  <div class="projects-grid">
+    <div class="proj-card" data-scale data-d="1">
+      <div class="proj-thumb pt1"><div class="proj-thumb-glow"></div><div class="proj-thumb-emoji">🛒</div></div>
+      <div class="proj-body">
+        <div class="proj-type">E-commerce · Meta Ads</div>
+        <div class="proj-title">Fashion Brand Campaign <span class="proj-arrow">↗</span></div>
+        <p class="proj-desc">Full Meta Ads campaign — creative strategy, Lookalike audiences, retargeting funnels, and continuous A/B testing for maximum ROAS.</p>
+        <div class="proj-tags"><span class="pt-tag">Meta Ads</span><span class="pt-tag">Retargeting</span><span class="pt-tag">Creative</span></div>
+        <div class="proj-result">📈 4.2x ROAS Achieved</div>
+      </div>
+    </div>
+    <div class="proj-card" data-scale data-d="2">
+      <div class="proj-thumb pt2"><div class="proj-thumb-glow"></div><div class="proj-thumb-emoji">🌿</div></div>
+      <div class="proj-body">
+        <div class="proj-type">Web Development · Laravel</div>
+        <div class="proj-title">Business Management System <span class="proj-arrow">↗</span></div>
+        <p class="proj-desc">Full-stack business management app using Laravel & MySQL — custom dashboards, user roles, invoice management, and reporting modules.</p>
+        <div class="proj-tags"><span class="pt-tag">Laravel</span><span class="pt-tag">PHP</span><span class="pt-tag">MySQL</span></div>
+        <div class="proj-result">✅ 100% On-Time Delivery</div>
+      </div>
+    </div>
+    <div class="proj-card" data-scale data-d="3">
+      <div class="proj-thumb pt3"><div class="proj-thumb-glow"></div><div class="proj-thumb-emoji">🚀</div></div>
+      <div class="proj-body">
+        <div class="proj-type">Landing Page · CRO</div>
+        <div class="proj-title">Ad Landing Page <span class="proj-arrow">↗</span></div>
+        <p class="proj-desc">Blazing-fast landing page paired with Meta Ads targeting — A/B tested headlines and CTAs, resulting in a 38% lift in conversions.</p>
+        <div class="proj-tags"><span class="pt-tag">HTML/CSS/JS</span><span class="pt-tag">CRO</span><span class="pt-tag">A/B Testing</span></div>
+        <div class="proj-result">📈 +38% Conversion Rate</div>
+      </div>
+    </div>
+    <div class="proj-card" data-scale data-d="4">
+      <div class="proj-thumb pt4"><div class="proj-thumb-glow"></div><div class="proj-thumb-emoji">📱</div></div>
+      <div class="proj-body">
+        <div class="proj-type">Full Funnel · Web + Ads</div>
+        <div class="proj-title">Lead Gen Funnel <span class="proj-arrow">↗</span></div>
+        <p class="proj-desc">End-to-end lead generation — custom PHP landing pages, Facebook Ads campaign, email sequences, and CRM integration for a service company.</p>
+        <div class="proj-tags"><span class="pt-tag">PHP</span><span class="pt-tag">Meta Ads</span><span class="pt-tag">Email</span></div>
+        <div class="proj-result">🎯 200+ Leads/Month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="eyebrow" data-reveal>Background</div>
+  <h2 class="big-title" data-reveal data-d="1"><span class="hl">Experience</span> &amp; Journey</h2>
+  <div class="exp-list">
+    <div class="exp-item" data-reveal data-d="1">
+      <div class="exp-badge">2023 — Present</div>
+      <div class="exp-role">Freelance Web Developer & Meta Ads Specialist</div>
+      <div class="exp-company">Self-Employed · Remote · Worldwide</div>
+      <p class="exp-desc">Managing full-cycle projects for clients globally — building Laravel/PHP web apps, running Meta ad accounts with significant monthly ad spend, and delivering consistent ROI. Specializing in combining web development with paid advertising for maximum business impact.</p>
+    </div>
+    <div class="exp-item" data-reveal data-d="2">
+      <div class="exp-badge">2021 — 2023</div>
+      <div class="exp-role">Web Developer & Digital Marketer</div>
+      <div class="exp-company">Digital Agency · Karachi, Pakistan</div>
+      <p class="exp-desc">Built client websites using HTML/CSS/JS and PHP. Managed Facebook Ads for multiple clients, implemented on-page SEO, and ran performance tracking with Meta Pixel and Google Analytics. Delivered measurable growth across e-commerce and service businesses.</p>
+    </div>
+    <div class="exp-item" data-reveal data-d="3">
+      <div class="exp-badge">2019 — 2021</div>
+      <div class="exp-role">Junior Web Developer</div>
+      <div class="exp-company">Tech Startup · Karachi, Pakistan</div>
+      <p class="exp-desc">Started with frontend development in HTML, CSS, and JavaScript. Grew into PHP backend development and learned digital marketing fundamentals. First exposure to Meta Ads and conversion funnel optimization.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="eyebrow" data-reveal>What I Offer</div>
+  <h2 class="big-title" data-reveal data-d="1">My <span class="hl">Services</span></h2>
+  <div class="services-grid">
+    <div class="svc-card" data-reveal data-d="1"><div class="svc-n">01</div><div class="svc-icon">💻</div><h3>Website Development</h3><p>Custom websites built with HTML/CSS/JS or Laravel — fast, mobile-first, SEO-ready. From landing pages to complex web applications.</p><div class="svc-link">Get Started →</div></div>
+    <div class="svc-card" data-reveal data-d="2"><div class="svc-n">02</div><div class="svc-icon">🎯</div><h3>Meta Ads Management</h3><p>Facebook & Instagram ad campaigns managed from strategy to results. Creative testing, targeting, optimization — you see real ROAS.</p><div class="svc-link">Get Started →</div></div>
+    <div class="svc-card" data-reveal data-d="3"><div class="svc-n">03</div><div class="svc-icon">🚀</div><h3>Landing Pages + Funnels</h3><p>High-converting landing pages built for your ad campaigns — with tracking, pixel setup, and CRO testing included.</p><div class="svc-link">Get Started →</div></div>
+    <div class="svc-card" data-reveal data-d="4"><div class="svc-n">04</div><div class="svc-icon">🔍</div><h3>SEO & Technical Audit</h3><p>On-page SEO, technical fixes, keyword research, and content strategy to improve organic rankings and drive traffic long-term.</p><div class="svc-link">Get Started →</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="eyebrow" data-reveal>Get In Touch</div>
+  <div class="contact-grid">
+    <div class="contact-left" data-slide-left>
+      <h2 class="big-title">Let's Build<br><span class="hl">Something</span><br>Great.</h2>
+      <p>Ready to take your business to the next level? Whether you need a high-performance website, a Meta Ads campaign that converts, or the full digital growth package — I'm ready. Let's talk.</p>
+      <div class="contact-chips">
+        <a href="https://wa.me/923262195006" target="_blank" class="c-chip"><div class="c-ico">💬</div><div><span class="c-lbl">WhatsApp</span><span class="c-val">0326-2195006</span></div></a>
+        <a href="tel:03262195006" class="c-chip"><div class="c-ico">📞</div><div><span class="c-lbl">Call Me</span><span class="c-val">0326-2195006</span></div></a>
+        <a href="mailto:muhammadFaizan09javaid@gmail.com" class="c-chip"><div class="c-ico">✉️</div><div><span class="c-lbl">Email</span><span class="c-val">muhammadFaizan09javaid@gmail.com</span></div></a>
+        <a href="https://www.linkedin.com/in/muhammadfaizan-dm/?skipRedirect=true" target="_blank" class="c-chip"><div class="c-ico">💼</div><div><span class="c-lbl">LinkedIn</span><span class="c-val">Muhammad Faizan</span></div></a>
+      </div>
+    </div>
+    <div class="contact-form-wrap" data-slide-right>
+      <div class="form-title">Send Me a Message</div>
+      <div class="form-sub">Fill the form below and your message will be sent directly to my email. I reply within 1 hour.</div>
+      <form id="contactForm" action="./contact.php" method="post">
+        <div class="form-alert" id="formAlert" role="status" aria-live="polite"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Your Name *</label>
+            <input type="text" id="fname" name="name" placeholder="Muhammad Ali" required />
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone / WhatsApp</label>
+            <input type="tel" id="fphone" name="phone" placeholder="+92 300 0000000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address *</label>
+          <input type="email" id="femail" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="fservice">Service Needed *</label>
+          <select id="fservice" name="service" required>
+            <option value="" disabled selected>Select a service...</option>
+            <option value="Website Development">Website Development</option>
+            <option value="Meta Ads Management">Meta Ads Management</option>
+            <option value="Landing Page + Funnel">Landing Page + Funnel</option>
+            <option value="SEO & Technical Audit">SEO & Technical Audit</option>
+            <option value="Full Package (Dev + Ads)">Full Package (Dev + Ads)</option>
+            <option value="Other">Other / Let's Discuss</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Your Message *</label>
+          <textarea id="fmsg" name="message" placeholder="Tell me about your project, goals, and budget..." required></textarea>
+        </div>
+        <div class="form-group" style="display:none;">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" />
+        </div>
+        <button type="submit" class="form-submit">
+          <span>Send Message</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MF<em>.</em>dev</div>
+  <div class="footer-copy">© 2026 MUHAMMAD FAIZAN · ALL RIGHTS RESERVED</div>
+  <button class="footer-top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ TOP</button>
+</footer>
+
+<script>
+/* ===== LOADER ===== */
+const msgs = ['LOADING ASSETS...','BUILDING INTERFACE...','ALMOST READY...','LAUNCHING...'];
+let mi = 0, pct = 0;
+const ls = document.getElementById('ls');
+const ldr = document.getElementById('loader');
+const pctInterval = setInterval(() => {
+  pct += Math.floor(Math.random()*10)+3;
+  if(pct>=100){ pct=100; clearInterval(pctInterval);
+    setTimeout(()=>{ ldr.classList.add('out'); },200); }
+  if(pct>25 && mi===0){ mi=1; ls.textContent=msgs[1]; }
+  if(pct>55 && mi===1){ mi=2; ls.textContent=msgs[2]; }
+  if(pct>80 && mi===2){ mi=3; ls.textContent=msgs[3]+' '+pct+'%'; }
+  else if(mi<2){ ls.textContent=msgs[mi]+' '+pct+'%'; }
+},100);
+
+/* ===== CURSOR ===== */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-trail');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+/* ===== SCROLL REVEAL ===== */
+const allReveal = document.querySelectorAll('[data-reveal],[data-slide-left],[data-slide-right],[data-scale]');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:.12});
+allReveal.forEach(el=>obs.observe(el));
+
+/* ===== SKILL CARD MOUSE GLOW ===== */
+document.querySelectorAll('.sk-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* ===== NAV SCROLL ===== */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll',()=>{
+  nav.style.padding = window.scrollY>80?'1rem 5rem':'1.2rem 5rem';
+});
+
+/* ===== CONTACT FORM STATUS ===== */
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get('status');
+  const alert = document.getElementById('formAlert');
+  if (!alert || !status) return;
+
+  alert.style.display = 'block';
+  if (status === 'success') {
+    alert.className = 'form-alert form-alert--success';
+    alert.textContent = '✅ Your message was sent successfully. I will reply shortly.';
+  } else if (status === 'missing') {
+    alert.className = 'form-alert form-alert--error';
+    alert.textContent = '⚠️ Please complete all required fields before submitting.';
+  } else if (status === 'invalid_email') {
+    alert.className = 'form-alert form-alert--error';
+    alert.textContent = '⚠️ Please enter a valid email address.';
+  } else if (status === 'invalid' || status === 'error') {
+    alert.className = 'form-alert form-alert--error';
+    alert.textContent = '❌ There was a problem sending your message. Please try again later.';
+  }
+})();
+
+if (window.location.protocol === 'file:') {
+  const formSub = document.querySelector('.form-sub');
+  const formAlert = document.getElementById('formAlert');
+  if (formSub) {
+    formSub.textContent = 'This page must be served by a PHP server. Run `php -S localhost:8000` and open the page via http://localhost:8000.';
+  }
+  if (formAlert) {
+    formAlert.style.display = 'block';
+    formAlert.className = 'form-alert form-alert--error';
+    formAlert.textContent = 'Do not open this page with file://. Use a PHP server to submit the form.';
+  }
+}
+</script>
+</body>
+</html>
